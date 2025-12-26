@@ -10,3 +10,6 @@ wheels/
 .venv
 gcp-oauth.keys.json
 .env
+file_example_WAV_1MG.wav
+notebooks/*
+logs/*
