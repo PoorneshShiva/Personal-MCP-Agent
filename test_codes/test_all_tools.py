@@ -3,6 +3,10 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain.agents import create_agent
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
+import yaml
+
+with open("config.yaml", "r") as f:
+    config_data = yaml.safe_load(f)
 
 
 SYSTEM_PROMPT = """
@@ -183,7 +187,6 @@ async def main():
     """
     This function tests the LangChain agent with a sequence of prompts to ensure all tools are working correctly.
     """
-    # MCP client pointing to your FastAPI-MCP HTTP server
     client = MultiServerMCPClient(
         {
             "google-services": {
@@ -198,20 +201,11 @@ async def main():
 
     # Ollama LLM
     llm = ChatOllama(
-        model="qwen2.5:7b",
+        model=config_data["ollama_model"],
         base_url="http://192.168.0.105:11434",
         temperature=0
     )
 
-    # # Create the prompt template
-    # prompt_template = ChatPromptTemplate.from_messages(
-    #     [
-    #         ("system", SYSTEM_PROMPT),
-    #         MessagesPlaceholder(variable_name="messages"),
-    #     ]
-    # )
-
-    # Create LangChain agent with MCP tools
     agent = create_agent(
         model=llm,
         tools=tools,
