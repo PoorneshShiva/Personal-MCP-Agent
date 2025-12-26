@@ -2,3 +2,4 @@ credentials_path: "/home/user/.config/google_services/credentials.json"
 token_path: "/home/user/.config/google_services/token.json"
 config_folderpath: "./logs"
 port: 9999
+ollama_model: "qwen2.5:7b"
